@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>موقع LAMIS المضحك 💖😹</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif;}
+body{background:#FFE4E1; overflow:hidden;}
+button{padding:10px 20px; font-size:18px; cursor:pointer; border-radius:10px; border:none; background:#FF69B4; color:white; transition:0.3s;}
+button:hover{background:#FF1493;}
+.center{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;}
+.popup{position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background:white; padding:30px; border-radius:20px; display:none; text-align:center; box-shadow:0 0 20px rgba(0,0,0,0.5);}
+.options{margin-top:20px;}
+.heart{position:fixed; bottom:20px; right:20px; font-size:30px; display:none; animation:beat 1s infinite;}
+@keyframes beat {0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+</style>
+</head>
+<body>
+
+<div class="center">
+  <button id="startBtn">إضغط هنا 😈💖</button>
+</div>
+
+<div id="popup" class="popup">
+  <div id="popupMsg">Karima تقول: مرحبا! 😂</div>
+  <div class="options">
+    <button onclick="enterSite()">ادخل للموقع</button>
+  </div>
+</div>
+
+<div id="mainSite" class="center" style="display:none;">
+  <h1>مرحبا بك في موقع LAMIS المضحك 😹💖</h1>
+  <div class="options">
+    <button onclick="sendMsg()">📩 أرسل رسالة</button>
+    <button onclick="prankFloor()">🪄 امسح الأرضية</button>
+    <button onclick="buyItem()">🛍️ اشتري الغرض</button>
+  </div>
+</div>
+
+<div id="heart" class="heart">❤️ LAMIS ❤️</div>
+
+<audio id="popSound" src="https://www.myinstants.com/media/sounds/cartoon-pop.mp3"></audio>
+<audio id="clickSound" src="https://www.myinstants.com/media/sounds/pop-up-2.mp3"></audio>
+
+<script>
+// زر البداية
+let startBtn = document.getElementById("startBtn");
+let popup = document.getElementById("popup");
+let popSound = document.getElementById("popSound");
+let clickSound = document.getElementById("clickSound");
+let heart = document.getElementById("heart");
+
+startBtn.addEventListener("click", ()=>{
+    popSound.play();
+    popup.style.display="block";
+    startBtn.style.display="none";
+});
+
+// ادخل للموقع
+function enterSite(){
+    clickSound.play();
+    popup.style.display="none";
+    document.getElementById("mainSite").style.display="block";
+    heart.style.display="block";
+}
+
+// وظائف الأزرار بالعربي
+function sendMsg(){
+    alert("📩 تم إرسال الرسالة بنجاح! 😹");
+}
+function prankFloor(){
+    alert("🪄 الأرضية تم مسحها! مجرد مزحة 😈");
+}
+function buyItem(){
+    alert("🛍️ اشتريت الغرض بنجاح! 💖");
+}
+
+// قلب LAMIS يظهر ويختفي
+setInterval(()=>{
+    if(heart.style.display=="block"){
+        heart.style.display="none";
+    }else{
+        heart.style.display="block";
+    }
+},5000);
+
+</script>
+
+</body>
+</html>
